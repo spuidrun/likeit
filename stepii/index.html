@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stepii 스테피 — 하루 10분, 꾸준히 달리는 습관</title>
-<meta name="description" content="빨리, 멀리 안 달려도 괜찮아요. 하루 10분, 스테피와 함께 가볍게 시작하는 러닝 습관 앱.">
-<meta property="og:title" content="Stepii 스테피 — 하루 10분, 꾸준히 달리는 습관">
-<meta property="og:description" content="빨리, 멀리 안 달려도 괜찮아요. 하루 10분, 스테피와 함께 가볍게 시작하는 러닝 습관 앱.">
+<title>Stepii 스테피 — 맨발로 시작해서 카본화까지 러닝템 풀장착!!</title>
+<meta name="description" content="하루 10분 달리고 나만의 스테피를 꾸며요. 아이템을 모으다 보면 어느새 일주일, 한 달을 달리고 있을걸요?">
+<meta property="og:title" content="Stepii 스테피 — 맨발로 시작해서 카본화까지 러닝템 풀장착!!">
+<meta property="og:description" content="하루 10분 달리고 나만의 스테피를 꾸며요. 아이템을 모으다 보면 어느새 일주일, 한 달을 달리고 있을걸요?">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/stepii-stand.png">
+<meta property="og:image" content="img/stepii-gear.png">
 <meta name="theme-color" content="#F5FBF2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,30 +49,47 @@
   .pill img{width:22px;height:22px;object-fit:contain}
   .hero .stores{margin-top:1.6rem;justify-content:center}
   @media (min-width:760px){ .hero .stores{justify-content:flex-start} }
-  .stage{position:relative;width:min(84vw,400px);aspect-ratio:1/1.05;margin-inline:auto}
-  .stage .sky{position:absolute;inset:4% 2% 10%;border-radius:50%;
-    background:radial-gradient(circle at 70% 22%, #FFF6C9 0 9%, transparent 10%), linear-gradient(#BFE2FF, #E6F4FF 70%);overflow:hidden}
-  .stage .sky::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-6%;height:38%;
-    background:repeating-linear-gradient(90deg,#F07B45 0 15%, #FFFFFF 15% 16%);border-radius:50% 50% 0 0/40% 40% 0 0;opacity:.95}
-  .stage .me{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:62%;height:auto;filter:drop-shadow(0 12px 0 rgba(29,42,34,.08))}
-  .float{position:absolute;filter:drop-shadow(0 6px 0 rgba(29,42,34,.08))}
-  .stage .f-shoe{width:22%;left:-2%;top:30%;transform:rotate(-12deg)}
-  .stage .f-sp{width:13%;right:4%;top:12%}
-  .stage .f-card{width:13%;right:-1%;top:52%;transform:rotate(10deg)}
+  /* 첫 화면 그림 — 배경 없이 처음 스테피 → 풀장착 스테피 (2026-12-09) */
+  .stage{position:relative;width:min(88vw,420px);aspect-ratio:1/0.9;margin-inline:auto}
+  .stage .me{position:absolute;right:2%;bottom:9%;width:50%;height:auto;filter:drop-shadow(0 10px 0 rgba(29,42,34,.08))}
+  .stage .before{position:absolute;left:4%;bottom:9%;width:25%;height:auto;filter:drop-shadow(0 8px 0 rgba(29,42,34,.08))}
+  .stage .arrow{position:absolute;left:33%;bottom:24%;width:10%;height:auto;color:var(--ink)}
+  .stage .tagl{position:absolute;bottom:0;font-family:Nunito,sans-serif;font-weight:900;font-size:.95rem;line-height:1.5;color:#C6EE4E;background:var(--ink);border-radius:999px;padding:.15rem .7rem;transform:translateX(-50%);white-space:nowrap}
+  .stage .tagl.t1{left:16.5%} .stage .tagl.t2{left:73%}
+  /* Lv.1 스테피 말풍선 — 처음 보는 사람도 이 친구가 '스테피' 인 걸 알게 (2026-12-09 사용자) */
+  .stage .hi{position:absolute;left:16.5%;bottom:53%;transform:translateX(-42%) rotate(-4deg);white-space:nowrap;
+    background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:.45rem .75rem;text-align:center;
+    font-weight:800;font-size:.9rem;line-height:1.35;color:var(--ink);box-shadow:0 5px 0 rgba(29,42,34,.1);z-index:2}
+  .stage .hi b{color:#3FA34D}
+  .stage .hi::after{content:"";position:absolute;left:42%;bottom:-9px;width:14px;height:14px;background:#fff;
+    border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+  @media (max-width:759px){ .stage .hi{font-size:.8rem;padding:.35rem .6rem} }
 
   /* 줄 공통 */
   .feature{display:grid;gap:2rem;align-items:center;padding:3.5rem 0}
-  @media (min-width:760px){ .feature{grid-template-columns:1fr 1fr;gap:4rem} .feature.flip .shot{order:2} }
+  @media (min-width:760px){ .feature{grid-template-columns:1fr 1fr;gap:3rem} .feature.flip .shot{order:2} }
   .shot{position:relative;display:flex;justify-content:center;padding:1.5rem 0}
-  .blob{position:absolute;left:50%;top:50%;width:min(80vw,380px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+  @media (min-width:760px){
+    /* 그림 칸을 글 쪽에 붙여서, 폰 한 대 · 두 대 상관없이 그림 ↔ 글 간격을 같게 (2026-12-09) */
+    .shot{width:fit-content;padding:1.5rem 4rem;justify-self:end} .feature.flip .shot{justify-self:start}}
+  .blob{position:absolute;left:50%;top:50%;width:min(92vw,440px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
   .phone{position:relative;width:min(62vw,250px);aspect-ratio:390/844;border-radius:34px;border:7px solid var(--ink);overflow:hidden;
     background:var(--paper);box-shadow:0 14px 0 -2px rgba(29,42,34,.14)}
   .phone img{display:block;width:100%;height:100%;object-fit:cover}
+  .float{position:absolute;filter:drop-shadow(0 6px 0 rgba(29,42,34,.08))}
   .shot .float{z-index:2}
+  /* 폰 두 대 나란히 (02) */
+  .shot.two{gap:1.25rem}
+  .shot.two .blob{width:min(96vw,540px)}
+  .shot.two .f-l{left:-1%;top:10%;width:18%;transform:rotate(-10deg)}
+  .shot.two .f-r{right:-1%;bottom:12%;width:17%;transform:rotate(8deg)}
+  @media (max-width:759px){ .shot.two .f-l{left:-1%;top:0;width:15%} .shot.two .f-r{right:-1%;bottom:0;width:15%} }
+  .shot.two .phone{width:min(42vw,200px)}
   .num{font-family:Nunito,Pretendard,sans-serif;font-weight:900;font-size:3.2rem;line-height:1;letter-spacing:-0.02em;opacity:.22}
   .tag{display:inline-block;font-weight:800;font-size:.85rem;border-radius:999px;padding:.2rem .8rem;margin:.6rem 0 .7rem}
   h2{font-size:clamp(1.6rem,4.8vw,2.2rem);line-height:1.3;font-weight:800;letter-spacing:-0.03em}
-  .feature p{color:var(--ink2);font-size:1.06rem;margin-top:.8rem;max-width:26rem}
+  .feature p{color:var(--ink2);font-size:1.06rem;margin-top:.8rem;max-width:30rem}
+  .feature p + p{margin-top:.7rem}
   .points{list-style:none;margin-top:1.1rem;display:grid;gap:.5rem}
   .points li{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.95rem}
   .points li img{width:26px;height:26px;object-fit:contain;flex:none}
@@ -87,6 +104,24 @@
   .lv b{color:#C6EE4E}
   .zzz{position:absolute;z-index:2;font-family:Nunito,sans-serif;font-weight:900;font-size:2rem;line-height:1;transform:rotate(-10deg)}
   .zzz span{display:block;font-size:.7em;margin-left:.9em;opacity:.7}
+  /* 소품이 캡처 화면(폰)에 붙거나 겹치지 않게 — 폰 바깥 여백 안에만 (2026-12-09 사용자)
+     넓은 화면: 그림 칸 좌우 여백을 넓히고 소품은 그 여백 안, 크기 고정
+     좁은 화면: 위 · 아래 여백을 넓히고 소품은 폰 위 · 아래 여백 안 */
+  @media (min-width:760px){
+    .shot{padding:1.75rem 5.75rem}
+    .shot .float{width:68px !important}
+    .shot .f-l,.shot .lt,.shot .lb,.shot .zzz.f-l{left:.25rem !important;right:auto !important}
+    .shot .f-r,.shot .rt,.shot .rb{right:.25rem !important;left:auto !important}
+    .shot .lv{left:.25rem !important}
+    .shot .zzz{width:auto !important}
+  }
+  @media (max-width:759px){
+    .shot{padding:4rem 0}
+    .shot .float{width:40px !important;max-height:54px;object-fit:contain}
+    .shot .f-l,.shot .lt,.shot .lb,.shot .zzz.f-l{left:4% !important;top:.25rem !important;bottom:auto !important;right:auto !important}
+    .shot .f-r,.shot .rt,.shot .rb{right:4% !important;bottom:.25rem !important;top:auto !important;left:auto !important}
+    .shot .lv{top:.6rem !important;left:4% !important}
+  }
 
   /* 줄마다 색 */
   .c-green .blob{background:#DDF3C9} .c-green .num{color:var(--green-deep)} .c-green .tag{background:var(--green-soft);color:var(--green-ink)}
@@ -126,12 +161,12 @@
   <div class="hero">
     <div>
       <img class="logo" src="logo.png" alt="Stepii" width="121" height="44">
-      <h1>하루 10분,<br><em>꾸준히 달리는 습관</em></h1>
-      <p class="lead">빨리, 멀리 안 달려도 괜찮아요. 10분이면 충분해요.<br>스테피와 함께 가볍게 시작해 봐요!</p>
+      <h1>맨발로 시작해서<br>카본화까지<br><em>러닝템 풀장착!!</em></h1>
+      <p class="lead">하루 10분 달리고 나만의 스테피를 꾸며요.<br>아이템을 모으다 보면 어느새 일주일, 한 달을 달리고 있을걸요?</p>
       <div class="pills">
-        <span class="pill"><img src="img/shoe-wing.png" alt="">하루 10분 달리기</span>
-        <span class="pill"><img src="img/wake-card.png" alt="">쉬어도 OK</span>
-        <span class="pill"><img src="img/sp.svg" alt="">달린 만큼 레벨업</span>
+        <span class="pill"><img src="img/shoe-wing.png" alt="">하루 10분이면 OK</span>
+        <span class="pill"><img src="img/item-bib.svg" alt="">100가지 넘는 아이템</span>
+        <span class="pill"><span class="lvi" aria-hidden="true">Lv</span>달린 만큼 레벨업</span>
       </div>
       <div class="stores">
         <div class="store"><small>출시 예정</small>App Store</div>
@@ -139,152 +174,119 @@
       </div>
     </div>
     <div class="stage">
-      <div class="sky"></div>
-      <img class="me" src="img/stepii-stand.png" alt="주황 모자를 쓴 거북이 스테피" width="1301" height="1938">
-      <img class="float f-shoe" src="img/shoe-wing.png" alt="">
-      <img class="float f-sp" src="img/sp.svg" alt="">
-      <img class="float f-card" src="img/wake-card.png" alt="">
+      <img class="before" src="img/stepii-stand.png" alt="처음 스테피 — 주황 모자만 쓴 맨발" width="1301" height="1938">
+      <svg class="arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h38M30 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img class="me" src="img/stepii-gear.png" alt="풀장착 스테피 — 바다 매쉬 모자 · 블루 고글 · 오션 배번호 싱글렛 · 러닝 조끼 · 트레일 스틱 · 카본화" width="560" height="903">
+      <div class="hi">나는 <b>스테피</b>야!<br>같이 달리자!</div>
+      <span class="tagl t1">Lv.1</span>
+      <span class="tagl t2">Lv.30</span>
     </div>
   </div>
 
-  <!-- 01 부담 없이 -->
-  <div class="feature c-green">
+  <!-- 01 나만의 스테피 -->
+  <div class="feature c-orange">
     <div class="shot">
       <div class="blob"></div>
-      <img class="float lt w26 tl" src="img/shoe-wing.png" alt="">
-      <img class="float rb w15" src="img/sp.svg" alt="">
-      <div class="phone"><img src="screens/v2-home.jpg" alt="홈 화면 — 월 · 화 · 수 날개 러닝화, 오늘은 목요일" width="390" height="844" loading="lazy"></div>
+      <span class="lv" style="left:4%;top:16%;transform:rotate(-8deg)">Lv.<b>30</b></span>
+      <img class="float rb w18" src="img/sp.svg" alt="">
+      <div class="phone"><img src="screens/v2-shop.jpg" alt="상점 화면 — 매쉬 모자 · 배번호 싱글렛 · 연속 메달로 꾸민 스테피" width="390" height="844" loading="lazy"></div>
     </div>
     <div class="text">
       <div class="num">01</div>
-      <span class="tag">부담 없이</span>
-      <h2>천천히, 짧게 달려도 돼요</h2>
-      <p>긴 거리도, 빠른 속도도 필요 없어요. 기록보다 꾸준함이 더 중요해요.</p>
-      <ul class="points">
-        <li><img src="img/shoe-wing.png" alt="">천천히 10분만 달려도 출석이에요</li>
-        <li><span class="lvi" aria-hidden="true">Lv</span>길게 한 번보다 짧게 자주, 스테피가 더 빨리 성장해요</li>
-      </ul>
+      <span class="tag">나만의 스테피</span>
+      <h2>오늘은 뭐 입고<br>달려 볼까?</h2>
+      <p>달릴 때마다 쌓이는 포인트로<br>모자, 고글, 싱글렛, 러닝화까지.</p>
+      <p>100가지 넘는 아이템으로<br>세상에 하나뿐인 러너룩을 완성해요.</p>
     </div>
   </div>
 
-  <!-- 02 연속일수 -->
-  <div class="feature c-peach flip">
-    <div class="shot">
+  <!-- 02 부담 없이 (2 · 3 합침, 2026-12-09) -->
+  <div class="feature c-green flip">
+    <div class="shot two">
       <div class="blob"></div>
-      <img class="float lt w26 tl" src="img/shoe-wing.png" alt="">
-      <img class="float rb w20" src="img/badge-7.png" alt="">
-      <div class="phone"><img src="screens/v2-streak.jpg" alt="연속 일수 화면 — 13일 연속, 출석 표시로 가득 찬 달력" width="390" height="844" loading="lazy"></div>
+      <img class="float f-l" src="img/shoe-wing.png" alt="">
+      <img class="float f-r" src="img/badge-7.png" alt="">
+      <div class="phone back"><img src="screens/v2-home.jpg" alt="홈 화면 — 28일 연속, 월요일 날개 러닝화 · 화요일 깨우기 카드, 오늘은 수요일" width="390" height="844" loading="lazy"></div>
+      <div class="phone front"><img src="screens/v2-streak.jpg" alt="연속 일수 화면 — 28일 연속, 11월 한 달이 날개 신발과 깨우기 카드로 가득 찬 달력" width="390" height="844" loading="lazy"></div>
     </div>
     <div class="text">
       <div class="num">02</div>
-      <span class="tag">연속일수</span>
-      <h2>하루 10분이 쌓여서,<br>어느새 습관</h2>
-      <p>달력을 채우다 보면 달리기가 내 일상이 된 게 보여요.</p>
-      <ul class="points">
-        <li><img src="img/shoe-wing.png" alt="">달린 날마다 달력에 출석 표시</li>
-        <li><img src="img/badge-7.png" alt="">7일 · 30일 · 100일 연속 배지</li>
-      </ul>
+      <span class="tag">부담 없이</span>
+      <h2>10분만 뛰어도,<br>어느새 습관</h2>
+      <p>동네 한 바퀴면 오늘 달리기 완료!</p>
+      <p>한 칸씩 채워지는 달력을 보면 괜히 뿌듯하고,<br>그러다 문득, 달리기가 내 일상이 된 걸 알게 될 거예요.</p>
     </div>
   </div>
 
   <!-- 03 낮잠 -->
   <div class="feature c-sky">
-    <div class="shot">
+    <div class="shot two">
       <div class="blob"></div>
-      <div class="zzz" style="left:8%;top:18%">Z<span>z</span></div>
-      <img class="float rt w20 tr" src="img/wake-card.png" alt="">
-      <div class="phone"><img src="screens/v2-nap.jpg" alt="낮잠 화면 — 그루터기에 기대 자는 스테피와 재촉하는 코코" width="390" height="844" loading="lazy"></div>
+      <div class="zzz f-l">Z<span>z</span></div>
+      <img class="float f-r" src="img/wake-card.png" alt="">
+      <div class="phone"><img src="screens/v3-nap-home.jpg" alt="낮잠 홈 화면 — 연속 28일, 그루터기에 기대 자는 스테피와 시계를 가리키며 재촉하는 코코" width="390" height="844" loading="lazy"></div>
+      <div class="phone"><img src="screens/v3-nap-wake.jpg" alt="깨우기 창 — 연속 28일 이어가기, 깨우기 카드 1장 사용" width="390" height="844" loading="lazy"></div>
     </div>
     <div class="text">
       <div class="num">03</div>
-      <span class="tag">낮잠</span>
-      <h2>쉬어도 연속일수는<br>지킬 수 있어요</h2>
-      <p>사정이 있어 쉰 날엔 스테피가 낮잠을 자요. 깨우기 카드로 코코가 깨워 주면, 쌓아 온 연속일수가 그대로 이어져요.</p>
-      <ul class="points">
-        <li><img src="img/wake-card.png" alt="">깨우기 카드로 연속일수 지키기</li>
-        <li><img src="img/sp.svg" alt="">카드가 없으면 포인트로 깨워요</li>
-      </ul>
+      <span class="tag">쉬어도 OK</span>
+      <h2>하루 놓쳐도 괜찮아요</h2>
+      <p>야근하는 날, 비 오는 날. 하루쯤 못 뛰어도 괜찮아요.</p>
+      <p>낮잠 자는 스테피를 깨우기 카드로 깨우면,<br>쌓아 온 연속일수가 그대로 이어져요.</p>
     </div>
   </div>
 
-  <!-- 04 나만의 스테피 -->
-  <div class="feature c-orange flip">
-    <div class="shot">
-      <div class="blob"></div>
-      <span class="lv" style="left:4%;top:16%;transform:rotate(-8deg)">Lv.<b>12</b></span>
-      <img class="float rb w18" src="img/sp.svg" alt="">
-      <div class="phone"><img src="screens/v2-shop.jpg" alt="상점 화면 — 매쉬 모자 · 배번호 싱글렛 · 연속 메달로 꾸민 스테피" width="390" height="844" loading="lazy"></div>
-    </div>
-    <div class="text">
-      <div class="num">04</div>
-      <span class="tag">나만의 스테피</span>
-      <h2>세상에 하나뿐인 내 스테피</h2>
-      <p>달린 만큼 모은 포인트로, 100가지 넘는 아이템을 골라 나만의 스테피를 만들어요.</p>
-      <ul class="points">
-        <li><img src="img/item-bib.svg" alt="">내 번호를 새기는 배번호 싱글렛</li>
-        <li><img src="img/item-medal.svg" alt="">연속일수가 적힌 메달</li>
-        <li><img src="img/item-cowboy.svg" alt="">특별 코스튬까지</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 05 기록 -->
-  <div class="feature c-mint">
-    <div class="shot">
-      <div class="blob"></div>
-      <img class="float lt w20 tl" src="img/rec-gps.png" alt="">
-      <img class="float rb w20 tr" src="img/rec-photo.png" alt="">
-      <div class="phone"><img src="screens/v2-start.jpg" alt="시작하기 창 — 실외 달리기 · 트레일 러닝 · 트레드밀 · 워치 · 러닝 앱" width="390" height="844" loading="lazy"></div>
-    </div>
-    <div class="text">
-      <div class="num">05</div>
-      <span class="tag">기록</span>
-      <h2>밖에서도, 안에서도</h2>
-      <p>실외 · 트레일은 GPS로, 트레드밀 · 워치는 기록 사진 한 장이면 돼요.</p>
-      <ul class="points">
-        <li><img src="img/rec-gps.png" alt="">실외 달리기 · 트레일 러닝은 GPS로</li>
-        <li><img src="img/rec-photo.png" alt="">트레드밀 · 워치 · 러닝 앱은 기록 사진으로</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 06 친구 -->
+  <!-- 04 친구 -->
   <div class="feature c-pink flip">
-    <div class="shot">
+    <div class="shot two">
       <div class="blob"></div>
-      <img class="float rt w20 tr" src="img/poke-tile.svg" alt="">
-      <img class="float lb w15" src="img/sp.svg" alt="">
+      <img class="float f-r" src="img/poke-tile.svg" alt="">
+      <img class="float f-l" src="img/sp.svg" alt="">
+      <div class="phone"><img src="screens/v5-friends.jpg" alt="친구 목록 — 아직 안 뛴 친구 옆 찌르기 버튼, 뛴 친구는 오늘 완료" width="390" height="844" loading="lazy"></div>
       <div class="phone"><img src="screens/v2-poke.jpg" alt="친구 찌르기 — 아직 안 뛴 친구에게 보낼 메시지 고르기" width="390" height="844" loading="lazy"></div>
     </div>
     <div class="text">
-      <div class="num">06</div>
+      <div class="num">04</div>
       <span class="tag">친구</span>
-      <h2>아직 안 뛴 친구는 콕 찌르기</h2>
-      <p>친구가 오늘 뛰었는지 보고, 찔러서 같이 달려요.</p>
-      <ul class="points">
-        <li><img src="img/poke.svg" alt="">"나 뛰고 왔어, 너는?" 메시지로 콕 찌르기</li>
-        <li><img src="img/sp.svg" alt="">찌를 때마다 포인트도 받아요</li>
-      </ul>
+      <h2>오늘 안 달린 친구 옆구리 콕 찌르기</h2>
+      <p>친구와 함께 달리세요.</p>
+      <p>아직 안 달린 친구에게 찌르기 알림을 보내 보세요.</p>
     </div>
   </div>
 
-  <!-- 07 리그 -->
+  <!-- 05 리그 -->
   <div class="feature c-gold">
-    <div class="shot">
+    <div class="shot two">
       <div class="blob"></div>
-      <img class="float lt w26 tl" src="img/trophy-gold.png" alt="">
-      <img class="float rb w18 tr" src="img/trophy-silver.png" alt="">
+      <img class="float f-l" src="img/trophy-gold.png" alt="">
+      <img class="float f-r" src="img/trophy-silver.png" alt="">
       <div class="phone"><img src="screens/v2-league.jpg" alt="리그 화면 — 실버 리그 1위 스테피" width="390" height="844" loading="lazy"></div>
+      <div class="phone"><img src="screens/v6-national.jpg" alt="지역 랭킹 — 전국, 이번 달 뛴 사람 가운데 내 순위" width="390" height="844" loading="lazy"></div>
     </div>
     <div class="text">
-      <div class="num">07</div>
+      <div class="num">05</div>
       <span class="tag">리그</span>
-      <h2>이번 주 가장 꾸준한 러너는 누구?</h2>
-      <p>한 주 동안 모은 포인트로 순위를 겨뤄요. 출석한 날이 많을수록 위로 올라가는 데 유리해요.</p>
-      <ul class="points">
-        <li><img src="img/trophy-gold.png" alt="">매주 월요일 새로 시작</li>
-        <li><img src="img/trophy-silver.png" alt="">친구 · 우리 동네 순위도 볼 수 있어요</li>
-      </ul>
+      <h2>리그 승급에 도전하세요!</h2>
+      <p>스테피 앱은 한 번에 멀리 뛰기보다 조금이라도 매일 뛰는 사람이 승급하는 데 유리해요.</p>
+      <p>우리 동네 순위, 전국 순위도 확인해 보세요.</p>
+    </div>
+  </div>
+
+  <!-- 06 기록 -->
+  <div class="feature c-mint flip">
+    <div class="shot two">
+      <div class="blob"></div>
+      <img class="float f-l" src="img/rec-gps.png" alt="">
+      <img class="float f-r" src="img/rec-photo.png" alt="">
+      <div class="phone"><img src="screens/v4-start.jpg" alt="시작하기 창 — GPS(실외 달리기 · 트레일 러닝)와 기록 사진 올리기(트레드밀 · 워치 · 러닝 앱)" width="390" height="844" loading="lazy"></div>
+      <div class="phone"><img src="screens/v4-gps-run.jpg" alt="GPS 러닝 중 화면 — 운동 시간 25:46, 거리 4.67km, 페이스 5분 30초" width="390" height="844" loading="lazy"></div>
+    </div>
+    <div class="text">
+      <div class="num">06</div>
+      <span class="tag">기록</span>
+      <h2>GPS, 러닝 워치 <br>모두 가능!</h2>
+      <p>러닝 시간, 거리, 페이스를 실시간으로 확인하고,</p>
+      <p>이미 쓰는 워치나 러닝 앱이 있다면,<br>기록 화면 사진 한 장이면 기록 끝!</p>
     </div>
   </div>
 
