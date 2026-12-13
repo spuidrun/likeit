@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stepii 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #F5FBF2; --card: #FFFFFF; --ink: #0F2A1C; --ink2: #4D6357; --ink3: #8A9C91;
+    --line: #E3ECE5; --green: #2DB46B; --greenInk: #0F5130; --mist: #E6F5EC;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Pretendard, -apple-system, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { flex-wrap: wrap; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0; color: var(--greenInk); }
+  .meta { font-size: 12px; color: var(--ink3); }
+  h2 { font-size: 15px; margin: 26px 0 10px; color: var(--greenInk); }
+  .note { font-size: 12px; color: var(--ink3); margin: -4px 0 10px; line-height: 1.5; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .sq .tile { aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .sq .tile .pop { top: auto; bottom: calc(50% + 34px); }
+  h1.sec { font-size: 18px; margin: 0 0 12px; padding-top: 6px; color: var(--greenInk); }
+  section[data-tab] { margin-top: 34px; }
+  section[data-tab]:first-of-type { margin-top: 8px; }
+  .tile { background: var(--card); border-radius: 14px; padding: 14px; }
+  .tile[data-m] { cursor: pointer; border: 2px solid transparent; }
+  .tile[data-m]:hover { border-color: var(--mist); }
+  .tile.on { border-color: var(--green); }
+  .tile[data-m] .k::after { content: ' ›'; color: var(--ink3); }
+  #detail { margin-top: 12px; }
+  #detail .head { display: flex; justify-content: space-between; align-items: center; }
+  .q { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-left: 3px; border-radius: 50%;
+    border: 1px solid var(--ink3); color: var(--ink3); font-size: 10px; font-weight: 700; cursor: pointer; vertical-align: 1px; }
+  .q.on { background: var(--greenInk); border-color: var(--greenInk); color: #fff; }
+  .tile { position: relative; }
+  .pop { display: none; position: absolute; left: 8px; right: 8px; top: 34px; z-index: 5; padding: 8px 10px; background: var(--ink); color: #fff;
+    border-radius: 8px; font-size: 12px; font-weight: 400; line-height: 1.5; text-align: left; box-shadow: 0 4px 14px rgba(0,0,0,.15); cursor: default; }
+  .q:hover .pop, .q.on .pop { display: block; }
+  .tile .k { font-size: 12px; color: var(--ink2); }
+  .tile .v { overflow-wrap: anywhere; font-size: 26px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .s { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px; }
+  .chart-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -110%); display: none; }
+  .grid2 { display: grid; gap: 10px; }
+  @media (min-width: 560px) { .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 11px; color: var(--ink2); font-weight: 600; }
+  .bar-row { display: grid; grid-template-columns: 90px 1fr 48px; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; }
+  .bar-row .track { background: var(--mist); border-radius: 4px; height: 10px; overflow: hidden; }
+  .bar-row .fill { background: var(--green); height: 100%; border-radius: 4px; }
+  .bar-row .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2); }
+  #login { max-width: 360px; margin: 18vh auto 0; background: var(--card); border-radius: 16px; padding: 22px; }
+  #login input { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; }
+  button { font: inherit; font-weight: 700; background: var(--greenInk); color: #fff; border: 0; border-radius: 10px; padding: 12px 16px; cursor: pointer; }
+  .ghost { background: transparent; color: var(--ink2); padding: 4px 6px; font-weight: 500; font-size: 12px; }
+  .err { color: #C0392B; font-size: 13px; min-height: 18px; }
+  details summary { cursor: pointer; font-size: 12px; color: var(--ink2); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <h1>Stepii 대시보드</h1>
+  <p class="note" style="margin-top:8px">받은 열쇠를 넣어 주세요. 이 기기에만 저장돼요.</p>
+  <input id="key" type="password" autocomplete="off" placeholder="열쇠">
+  <div class="err" id="err"></div>
+  <button id="go" style="width:100%">들어가기</button>
+</div>
+
+<main id="app" hidden>
+  <header>
+    <h1>Stepii 대시보드</h1>
+    <div><span class="meta" id="gen"></span> <button class="ghost" id="reload">새로 고침</button> <button class="ghost" id="out">나가기</button></div>
+  </header>
+
+  <div id="detail" class="card" hidden>
+    <div class="head"><div class="chart-title" id="d-title"></div><button class="ghost" id="d-close">닫기</button></div>
+    <div class="chart" id="d-chart"></div>
+    <div class="tbl" style="margin-top:10px; max-height: 320px; overflow-y: auto"><table id="d-table"></table></div>
+  </div>
+
+  <section data-tab="conn">
+    <h1 class="sec">활동 (러닝 기록 기준)</h1>
+    <div class="tiles sq" id="tiles-conn"></div>
+    <h2>사용자 상태 (오늘 기준)</h2>
+    <p class="note">러닝한 날 기준. 모두 더하면 현재 가입자 수예요.</p>
+    <div class="card tbl"><table id="t-states"></table></div>
+    <h2>주별 (월~일)</h2>
+    <div class="card tbl"><table id="t-week"></table></div>
+    <h2>월별 (1일~말일)</h2>
+    <div class="card tbl"><table id="t-month"></table></div>
+    <details><summary>날짜별 전체 표</summary><div class="card tbl" style="margin-top:8px"><table id="t-daily"></table></div></details>
+  </section>
+
+  <section data-tab="run">
+    <h1 class="sec">러닝 · 출석</h1>
+    <div class="tiles sq" id="tiles-run"></div>
+  </section>
+
+  <section data-tab="join">
+    <h1 class="sec">가입 · 탈퇴</h1>
+    <div class="tiles sq" id="tiles-join"></div>
+    <h2>누가</h2>
+    <div class="grid2">
+      <div class="card"><div class="chart-title">성별</div><div class="tbl"><table id="t-gender"></table></div></div>
+      <div class="card"><div class="chart-title">나이대</div><div class="tbl"><table id="t-age"></table></div></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card"><div class="chart-title">기기</div><div id="b-plat"></div></div>
+      <div class="card"><div class="chart-title">가입 방식</div><div id="b-prov"></div></div>
+    </div>
+  </section>
+
+  <section data-tab="ret">
+    <h1 class="sec">유지</h1>
+    <h2>가입 후 다시 온 비율</h2>
+    <p class="note">가입한 날을 1일차로, N일차에 앱을 켜거나 러닝을 저장한 사람 비율. 아직 그날이 안 온 사람은 빼고 셉니다.</p>
+    <div class="card"><div class="chart" id="c-ret"></div></div>
+    <div class="card tbl" style="margin-top:10px"><table id="t-cohort"></table></div>
+    <h2>러닝 복귀 — 멈췄다 다시 뛴 비율</h2>
+    <p class="note">러닝한 날 사이에 하루 이상 빈 날이 있었던 사람 중 다시 뛴 사람. 어제까지 뛴 사람은 아직 멈춘 걸로 안 봐요.</p>
+    <div class="tiles sq" id="tiles-back"></div>
+    <div class="card" style="margin-top:10px"><div class="chart-title">쉬었다 돌아오기까지 (횟수)</div><div id="b-gap"></div></div>
+    <h2>낮잠 — n일차에 돌아온 비율</h2>
+    <p class="note">출석한 다음 날부터 러닝 기록이 없는 날이 낮잠. n일 쉬고 맞은 날이 낮잠 n일차(앱 알림 nap_n 과 같은 날). 그날 러닝 기록이 있으면 돌아옴(출석 조건 상관없음). 어제까지 다 지난 날만 셉니다.<br>
+      그날 비율 = n일차까지 계속 쉰 사람 중 그날 돌아온 비율 · 누적 = 낮잠에 든 사람 중 n일차까지 돌아온 비율</p>
+    <div class="card tbl"><table id="t-nap"></table></div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="card"><div class="chart-title">깨우기 선택 (일차별, 누른 횟수)</div><div class="tbl"><table id="t-wake"></table></div></div>
+      <div class="card"><div class="chart-title">낮잠 알림 (전체 기간)</div><div class="tbl"><table id="t-nappush"></table></div></div>
+    </div>
+  </section>
+
+  <section data-tab="social">
+    <h1 class="sec">함께하기 (최근 7일)</h1>
+    <div class="tiles sq" id="tiles-social"></div>
+  </section>
+
+  <section data-tab="shop">
+    <h1 class="sec">상점 · 알림 (최근 7일)</h1>
+    <div class="tiles sq" id="tiles-shop"></div>
+  </section>
+
+  <section data-tab="screen">
+    <h1 class="sec">화면</h1>
+    <p class="note">많이 본 화면 (최근 7일) — 앱 업데이트를 받은 사람부터 쌓여요.</p>
+    <div class="card tbl"><table id="t-screens"></table></div>
+  </section>
+</main>
+
+<script>
+const URL_ = 'https://ojhofxntuzgygvqoabzq.supabase.co/rest/v1/rpc/analytics_dashboard';
+const ANON = 'sb_publishable_VcPtrpWdSTBtQqd7YWBa9Q_8CyNkbe5';
+const LS = 'stepii.dash.key';
+const START = '2026-12-10'; // 기록을 모으기 시작한 날 — 이전 날짜는 안 보임
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => (n == null ? '–' : Number(n).toLocaleString('ko-KR'));
+const pct = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '–');
+const md = (d) => { const [, m, dd] = d.split('-'); return `${+m}/${+dd}`; };
+
+async function load(key) {
+  const r = await fetch(URL_, {
+    method: 'POST',
+    headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_key: key }),
+  });
+  if (!r.ok) throw new Error((await r.text()).includes('bad_key') ? '열쇠가 맞지 않아요' : '불러오지 못했어요');
+  return r.json();
+}
+
+/* 지표 설명 — ? 에 마우스를 올리거나 누를 때만 말풍선으로 보임 */
+const HELP = {
+  '오늘 러닝 (DAU)': '오늘 러닝 기록을 1건 이상 저장한 사람 수 (출석 조건 상관없이). 아래는 오늘 앱에 접속한 사람 수',
+  '최근 7일 러닝 (WAU)': '오늘을 포함한 최근 7일 동안 러닝 기록을 1건이라도 저장한 사람 수',
+  '최근 30일 러닝 (MAU)': '오늘을 포함한 최근 30일 동안 러닝 기록을 1건이라도 저장한 사람 수',
+  'DAU ÷ MAU': '한 달 동안 뛴 사람 중 오늘도 뛴 비율. 높을수록 매일 뛰는 습관이 강함',
+  '주간 유지율 (CURR)': '그 전 7일(8~14일 전)에 출석한 사람 중 최근 7일에도 출석한 비율. 꾸준히 뛰던 사람이 계속 뛰는지 보는 지표',
+  '오늘 러닝 건수': '오늘 저장된 러닝 기록 수',
+  '오늘 가입': '오늘 가입한 사람 수',
+  '오늘 러닝': '오늘 저장된 러닝 기록 수',
+  '오늘 출석': '오늘 출석 조건을 채운 사람 수',
+  '현재 가입자': '지금 가입되어 있는 사람 수 (탈퇴한 사람 빼고)',
+  '오늘 탈퇴': '오늘 탈퇴한 사람 수. 아래는 지금까지 탈퇴한 사람 전체 (12/10부터 셈)',
+  '가입 후 러닝': '가입 후 러닝을 한 번이라도 한 사람',
+  '최근 7일 출석': '오늘을 포함한 최근 7일 동안 출석 조건을 한 번이라도 채운 사람 수',
+  '최근 30일 출석': '오늘을 포함한 최근 30일 동안 출석 조건을 한 번이라도 채운 사람 수',
+  '주 3회 이상 러너': '오늘을 포함한 최근 7일 중 3일 이상 출석한 사람 수 — 가장 중요한 지표',
+  '러닝 종류 (최근 7일)': '최근 7일 저장된 러닝 수와 종류(GPS · 사진).',
+  '오늘 연속 이어감': '어제도 오늘도 출석한 사람 수',
+  '복귀율': '러닝한 날 사이에 하루 이상 쉰 적이 있는 사람 중, 쉰 뒤 다시 뛴 사람 비율. 어제까지 뛴 사람은 아직 멈춘 걸로 안 봄.',
+  '아직 안 돌아옴': '마지막 러닝이 그제 이전이고 그 뒤로 안 뛴 사람 수.',
+  '가입 → 첫 러닝': '가입한 사람 중 러닝을 한 번이라도 저장한 비율.',
+  '첫 러닝까지 (중앙값)': '가입부터 첫 러닝 저장까지 걸린 시간의 가운데 값. 뛴 사람만 셈.',
+  '러닝 (최근 7일)': '최근 7일 저장된 러닝 수와 종류(GPS · 사진).',
+  '친구 신청': '최근 7일 보낸 친구 신청 수. 아래는 지금까지 친구가 된 쌍.',
+  '찌르기': '최근 7일 보낸 찌르기 수.',
+  '러닝 기록 글': '최근 7일 커뮤니티에 올라간 러닝 기록 글 수(지운 글 빼고).',
+  '공유': '최근 7일 공유 버튼을 누른 횟수(응원 화면 · 이미지 · 스테피 일보). 앱 업데이트를 받은 사람부터 쌓임.',
+  '상점 구매': '최근 7일 상점에서 스텝으로 산 횟수. 아래는 지금까지 한 번이라도 산 사람.',
+  '러닝 알림': '최근 7일 보낸 러닝 알림 수와 그중 눌러서 연 비율.',
+};
+function tile(k, v, s) {
+  const h = HELP[k];
+  return `<div class="tile"><div class="k">${k}${h ? `<span class="q" role="button" aria-label="설명">?<span class="pop">${h}</span></span>` : ''}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+}
+document.addEventListener('click', (e) => {
+  const q = e.target.closest && e.target.closest('.q');
+  document.querySelectorAll('.q.on').forEach((x) => x !== q && x.classList.remove('on'));
+  if (!q) return;
+  e.stopPropagation();
+  q.classList.toggle('on');
+}, true);
+
+/* 막대 하나짜리 날짜 차트 — 계열 하나라 범례 없음, 마우스를 올리면 그날 숫자 */
+/* 꺾은선 — 계열 하나라 범례 없음. 값이 null 인 날(아직 안 온 날)은 선을 끊음. 마우스를 올리면 세로선 + 그날 숫자 */
+function barChart(el, rows, field, unit = '명', label = (r) => md(r.day)) {
+  const W = Math.max(300, el.clientWidth || 340), H = 160, padL = 30, padR = 14, padB = 20, padT = 10;
+  const vals = rows.map((r) => r[field]);
+  const max = Math.max(1, ...vals.filter((v) => v != null));
+  const n = rows.length;
+  const x = (i) => (n === 1 ? (padL + W - padR) / 2 : padL + ((W - padL - padR) * i) / (n - 1));
+  const y = (v) => H - padB - ((H - padB - padT) * v) / max;
+  const ticks = [0, Math.ceil(max / 2), max];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${field}">`;
+  for (const t of ticks) {
+    s += `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="#E3ECE5" stroke-width="1"/>`;
+    s += `<text x="${padL - 6}" y="${y(t) + 4}" font-size="11" fill="#8A9C91" text-anchor="end">${t}</text>`;
+  }
+  let d = '', pen = false;
+  vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i) + ',' + y(v); pen = true; });
+  /* 선 아래 연한 초록 영역 — 끊긴 구간마다 따로 */
+  let seg = [];
+  const flush = () => {
+    if (seg.length > 1) s += `<path d="M${x(seg[0])},${H - padB} ${seg.map((i) => 'L' + x(i) + ',' + y(vals[i])).join(' ')} L${x(seg[seg.length - 1])},${H - padB} Z" fill="#2DB46B" fill-opacity="0.14"/>`;
+    seg = [];
+  };
+  vals.forEach((v, i) => (v == null ? flush() : seg.push(i)));
+  flush();
+  s += `<path d="${d}" fill="none" stroke="#2DB46B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  vals.forEach((v, i) => {
+    if (v != null && (n <= 31)) s += `<circle cx="${x(i)}" cy="${y(v)}" r="${n <= 12 ? 4 : 3}" fill="#2DB46B" stroke="#fff" stroke-width="2"/>`;
+    if (n <= 12 || i % 7 === (n - 1) % 7) s += `<text x="${x(i)}" y="${H - 4}" font-size="11" fill="#8A9C91" text-anchor="middle">${label(rows[i])}</text>`;
+  });
+  s += `<line class="xh" x1="0" x2="0" y1="${padT}" y2="${H - padB}" stroke="#8A9C91" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += `<rect x="${padL}" y="0" width="${W - padL}" height="${H}" fill="transparent" class="hit"/>`;
+  s += `</svg><div class="tip"></div>`;
+  el.innerHTML = s;
+  const tip = el.querySelector('.tip'), svg = el.querySelector('svg'), xh = el.querySelector('.xh');
+  const show = (cx) => {
+    const box = svg.getBoundingClientRect(), k = box.width / W, px = (cx - box.left) / k;
+    let i = n === 1 ? 0 : Math.round(((px - padL) / (W - padL - padR)) * (n - 1));
+    i = Math.max(0, Math.min(n - 1, i));
+    const v = vals[i];
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+    tip.textContent = `${label(rows[i])} · ${v == null ? '아직 없음' : fmt(v) + unit}`;
+    tip.style.left = x(i) * k + 'px';
+    tip.style.top = (v == null ? padT : y(v)) * k + 'px';
+    tip.style.display = 'block';
+  };
+  svg.addEventListener('mousemove', (e) => show(e.clientX));
+  svg.addEventListener('touchstart', (e) => show(e.touches[0].clientX), { passive: true });
+  svg.addEventListener('mouseleave', () => { tip.style.display = 'none'; xh.setAttribute('visibility', 'hidden'); });
+}
+
+function bars(el, obj, labels) {
+  const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+  const total = entries.reduce((a, [, n]) => a + n, 0) || 1;
+  el.innerHTML = entries.map(([k, n]) =>
+    `<div class="bar-row"><span>${labels[k] || k}</span><div class="track"><div class="fill" style="width:${(n / total) * 100}%"></div></div><span class="n">${n}</span></div>`).join('');
+}
+
+function render(d) {
+  const s = d.summary;
+  $('gen').textContent = new Date(d.generated_at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 기준';
+  const T = (m, k, v, sub) => tile(k, v, sub).replace('<div class="tile">', `<div class="tile" data-m="${m}">`);
+  const kinds = Object.entries(d.run_kind || {});
+  $('tiles-conn').innerHTML =
+    T('dau', '오늘 러닝 (DAU)', fmt(s.dau) + '명', `앱 접속 ${fmt(s.app_dau)}명`) +
+    T('wau', '최근 7일 러닝 (WAU)', fmt(s.wau) + '명', `앱 접속 ${fmt(s.app_wau)}명`) +
+    T('mau', '최근 30일 러닝 (MAU)', fmt(s.mau) + '명', `앱 접속 ${fmt(s.app_mau)}명`) +
+    T('dau_mau', 'DAU ÷ MAU', pct(s.dau, s.mau), `앱 접속 ${pct(s.app_dau, s.app_mau)}`);
+  const st = d.states || {};
+  const STATES = [
+    ['new', '신규', '오늘 처음 뛴 사람'],
+    ['current', '현재 사용자', '오늘 뛰었고 지난 6일 안에도 뛴 사람'],
+    ['reactivated', '다시 온 사용자', '7~30일 쉬었다가 오늘 뛴 사람'],
+    ['resurrected', '부활한 사용자', '30일 넘게 쉬었다가 오늘 뛴 사람'],
+    ['at_risk_wau', '위험 (7일)', '최근 7일 안에 뛰었는데 오늘은 안 뛴 사람'],
+    ['at_risk_mau', '위험 (30일)', '마지막 러닝이 7~29일 전'],
+    ['dormant', '휴면', '30일 넘게 안 뛴 사람'],
+    ['never', '아직 안 뜀', '가입하고 한 번도 안 뛴 사람'],
+  ];
+  $('t-states').innerHTML = '<tr><th>상태</th><th>사람</th><th>비율</th><th style="text-align:left">뜻</th></tr>' +
+    STATES.map(([k, n, h]) => `<tr><td>${n}</td><td>${fmt(st[k])}명</td><td>${pct(st[k], s.people)}</td><td style="text-align:left;color:var(--ink3);font-size:12px">${h}</td></tr>`).join('');
+  $('tiles-run').innerHTML =
+    T('attended', '오늘 출석', fmt(s.attended_today) + '명', `오늘 러닝한 사람 중 ${pct(s.attended_today, s.dau)}`) +
+    T('att_wau', '최근 7일 출석', fmt(s.att_wau) + '명', `WAU 중 ${pct(s.att_wau, s.wau)}`) +
+    T('att_mau', '최근 30일 출석', fmt(s.att_mau) + '명', `MAU 중 ${pct(s.att_mau, s.mau)}`) +
+    T('regular', '주 3회 이상 러너', fmt(s.regular) + '명', `7일 출석 중 ${pct(s.regular, s.att_wau)}`) +
+    T('curr', '주간 유지율 (CURR)', s.curr_base ? pct(s.curr_kept, s.curr_base) : '–', s.curr_base ? `지난주 출석 ${fmt(s.curr_base)}명 중 ${fmt(s.curr_kept)}명` : '12/17부터 나와요') +
+    T('runs', '오늘 러닝 건수', fmt(s.runs_today) + '건') +
+    tile('러닝 종류 (최근 7일)', fmt(kinds.reduce((x, [, n]) => x + n, 0)) + '건',
+      kinds.map(([k, n]) => `${{ outdoor: 'GPS', photo: '사진' }[k] || k} ${n}`).join(' · '));
+  $('tiles-join').innerHTML =
+    T('cum_signups', '현재 가입자', fmt(s.people) + '명') +
+    T('signups', '오늘 가입', fmt(s.signups_today) + '명') +
+    T('deleted', '오늘 탈퇴', fmt(s.deleted_today) + '명', `누적 ${fmt(s.deleted_total)}명`) +
+    tile('첫 러닝까지 (중앙값)', s.first_run_hours_median == null ? '–' : s.first_run_hours_median + '시간', '뛴 사람만');
+
+  const per = (list, unit) => '<tr><th>' + unit + '</th><th>러닝한 사람</th><th>하루 평균 러닝한 사람</th><th>앱 접속한 사람</th></tr>' +
+    (list || []).map((p) => `<tr><td>${md(p.start)} ~ ${md(p.end)}${p.done ? '' : ' <span class="note">진행 중</span>'}</td><td>${fmt(p.users)}명</td><td>${p.avg_dau}명</td><td>${fmt(p.app_users)}명</td></tr>`).join('');
+  $('t-week').innerHTML = per(d.weekly, '주');
+  $('t-month').innerHTML = per(d.monthly, '달');
+
+  /* DAU ÷ MAU — 서버는 사람 수만 주므로 그날 값으로 나눔 (소수 1자리 %) */
+  const ratio = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
+  const rows = (d.daily || []).filter((r) => r.day >= START)
+    .map((r) => ({ ...r, dau_mau: ratio(r.dau, r.mau), app_dau_mau: ratio(r.app_dau, r.app_mau) }));
+  const M = {
+    dau: ['날마다 러닝한 사람 (DAU)', '명'], wau: ['그날까지 7일 동안 러닝한 사람 (WAU)', '명'], curr: ['주간 유지율 — 그 전 7일 출석한 사람 중 그날까지 7일에도 출석한 비율', '%'],
+    mau: ['그날까지 30일 동안 러닝한 사람 (MAU)', '명'],
+    dau_mau: ['DAU ÷ MAU — 그날까지 30일 러너 중 그날 뛴 비율', '%'], signups: ['날마다 가입', '명'],
+    runs: ['날마다 러닝 저장', '건'], attended: ['날마다 출석한 사람 (10분 · 15\'00" 이내)', '명'],
+    cum_signups: ['현재 가입자', '명'], deleted: ['날마다 탈퇴', '명'],
+    att_wau: ['그날까지 7일 동안 출석한 사람', '명'], att_mau: ['그날까지 30일 동안 출석한 사람', '명'],
+    regular: ['주 3회 이상 러너 (그날까지 7일 중 3일 이상 출석)', '명'], streak: ['날마다 연속 이어간 사람 (전날도 그날도 출석)', '명'], cum_ran: ['누적 — 가입 후 러닝한 사람', '명'],
+  };
+  const open = (m) => {
+    document.querySelectorAll('.tile[data-m]').forEach((t) => t.classList.toggle('on', t.dataset.m === m));
+    if (!m) { $('detail').hidden = true; return; }
+    const [title, unit] = M[m];
+    $('d-title').textContent = title;
+    const grid = document.querySelector('.tile[data-m="' + m + '"]').parentElement;
+    grid.after($('detail'));
+    $('detail').style.marginTop = '12px';
+    $('detail').hidden = false;
+    barChart($('d-chart'), rows, m, unit);
+    $('d-table').innerHTML = `<tr><th>날짜</th><th>${unit === '건' ? '건수' : unit === '%' ? '비율' : '사람'}</th></tr>` +
+      rows.slice().reverse().map((r) => `<tr><td>${md(r.day)}</td><td>${r[m] == null ? '–' : fmt(r[m]) + (unit === '%' ? '%' : '')}</td></tr>`).join('');
+    $('detail').hidden = false;
+  };
+  document.querySelectorAll('.tile[data-m]').forEach((t) => (t.onclick = () => open(t.classList.contains('on') ? null : t.dataset.m)));
+  $('d-close').onclick = () => open(null);
+  open(window.__dashM || null);
+  document.querySelectorAll('.tile[data-m]').forEach((t) => t.addEventListener('click', () => (window.__dashM = t.classList.contains('on') ? t.dataset.m : null)));
+
+  $('t-daily').innerHTML = '<tr><th>날짜</th><th>DAU</th><th>WAU</th><th>MAU</th><th>DAU÷MAU</th><th>앱 접속</th><th>앱 DAU÷MAU</th><th>가입</th><th>가입자</th><th>탈퇴</th><th>러닝 건수</th><th>출석</th></tr>' +
+    rows.slice().reverse().map((r) => `<tr><td>${md(r.day)}</td><td>${r.dau}</td><td>${r.wau}</td><td>${r.mau}</td><td>${r.dau_mau == null ? '–' : r.dau_mau + '%'}</td><td>${r.app_dau ?? "–"}</td><td>${r.app_dau_mau == null ? '–' : r.app_dau_mau + '%'}</td><td>${r.signups}</td><td>${r.cum_signups}</td><td>${r.deleted ?? 0}</td><td>${r.runs}</td><td>${r.attended}</td></tr>`).join('');
+
+  const ret = (d.retention || []).map((x) => ({ ...x, rate: x.base ? Math.round((x.back / x.base) * 100) : null }));
+  barChart($('c-ret'), ret, 'rate', '%', (x) => x.k + '일차');
+  const back = d.comeback || {};
+  $('tiles-back').innerHTML =
+    tile('복귀율', pct(back.returned, back.stopped), `멈췄던 ${fmt(back.stopped)}명 중 ${fmt(back.returned)}명`) +
+    tile('아직 안 돌아옴', fmt(back.still_away) + '명', '마지막 러닝이 그제 이전');
+  bars($('b-gap'), back.gaps || {}, { 1: '하루 쉼', '2-3': '2~3일', '4-7': '4~7일', '8+': '8일 이상' });
+  if (!Object.keys(back.gaps || {}).length) $('b-gap').innerHTML = '<p class="note" style="margin:0">아직 없어요</p>';
+
+  const who = (list, names) => '<tr><th>구분</th><th>인원</th><th>비율</th><th>한 번이라도 뜀</th><th>오늘 러닝</th></tr>' +
+    (list || []).map((x) => `<tr><td>${names[x.k] || x.k}</td><td>${x.n}</td><td>${pct(x.n, s.people)}</td><td>${pct(x.ran, x.n)}</td><td>${pct(x.dau, x.n)}</td></tr>`).join('');
+  $('t-gender').innerHTML = who(d.gender, { male: '남', female: '여', undisclosed: '성별 안 고름', none: '프로필 미완료' });
+  $('t-age').innerHTML = who(d.age, { 10: '10대', 20: '20대', 30: '30대', 40: '40대', 50: '50대', 60: '60대 이상', none: '프로필 미완료' });
+
+  const K = ret.map((x) => x.k);
+  $('t-cohort').innerHTML = '<tr><th>가입한 날</th><th>인원</th><th>뜀</th>' + K.map((k) => `<th>${k}일</th>`).join('') + '</tr>' +
+    '<tr style="font-weight:700"><td>전체</td><td></td><td></td>' + ret.map((x) => `<td>${x.base ? x.rate + '%' : ''}</td>`).join('') + '</tr>' +
+    d.cohort.slice().reverse().map((c) =>
+      `<tr><td>${md(c.joined)}</td><td>${c.n}</td><td>${pct(c.ran, c.n)}</td>${(c.d || []).map((v) => `<td>${v == null ? '' : pct(v, c.n)}</td>`).join('')}</tr>`).join('');
+
+  const so = d.social, sh = d.shop, pu = d.push;
+  $('tiles-social').innerHTML =
+    tile('친구 신청', fmt(so.friend_requests_7d) + '건', `친구 된 쌍 전체 ${fmt(so.friends_accepted)}`) +
+    tile('찌르기', fmt(so.pokes_7d) + '번') +
+    tile('러닝 기록 글', fmt(so.posts_7d) + '개') +
+    tile('공유', fmt(so.shares_7d) + '번');
+  $('tiles-shop').innerHTML =
+    tile('상점 구매', fmt(sh.purchases_7d) + '번', `산 적 있는 사람 ${fmt(sh.buyers_total)}`) +
+    tile('러닝 알림', fmt(pu.sent_7d) + '개', `열어 본 비율 ${pct(pu.opened_7d, pu.sent_7d)}`);
+
+  bars($('b-plat'), d.platform, { ios: 'iOS', android: '안드로이드', unknown: '모름' });
+  bars($('b-prov'), d.provider, { kakao: '카카오', google: '구글', apple: '애플', email: '이메일', unknown: '모름' });
+
+  $('t-screens').innerHTML = '<tr><th>화면</th><th>본 횟수</th><th>본 사람</th></tr>' +
+    (d.screens_7d.length ? d.screens_7d.map((r) => `<tr><td>${r.path}</td><td>${r.views}</td><td>${r.users}</td></tr>`).join('')
+      : '<tr><td colspan="3">아직 없어요</td></tr>');
+}
+
+/* 낮잠 — 따로 받는 analytics_naps */
+async function loadNaps(key) {
+  const r = await fetch(URL_.replace('analytics_dashboard', 'analytics_naps'), {
+    method: 'POST',
+    headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_key: key }),
+  });
+  if (!r.ok) throw new Error('낮잠 집계를 불러오지 못했어요');
+  return r.json();
+}
+function renderNaps(z) {
+  let stay = 1;
+  $('t-nap').innerHTML = `<tr><th>낮잠</th><th>계속 쉰 사람</th><th>그날 돌아옴</th><th>그날 비율</th><th>누적</th></tr>` +
+    (z.days || []).map((x) => {
+      const h = x.base ? x.back / x.base : null;
+      if (h != null) stay *= 1 - h;
+      return `<tr><td>${x.n}일차</td><td>${fmt(x.base)}</td><td>${fmt(x.back)}</td><td>${h == null ? '–' : Math.round(h * 100) + '%'}</td><td>${h == null ? '–' : Math.round((1 - stay) * 100) + '%'}</td></tr>`;
+    }).join('') +
+    `<tr><td colspan="5" style="text-align:left;color:var(--ink3);font-size:12px">낮잠에 든 횟수 ${fmt(z.naps)}번 · 7일차까지 안 돌아오면 연속 0일</td></tr>`;
+  const CH = { cards: '카드', buy: '카드+SP', chance: '마지막 기회', reset: '0일' };
+  const W = {};
+  (z.wake || []).forEach((w) => { (W[w.n] ||= {})[w.choice] = w.c; });
+  const ns = Object.keys(W).sort((a, b) => a - b);
+  $('t-wake').innerHTML = '<tr><th>쉰 날</th>' + Object.values(CH).map((c) => `<th>${c}</th>`).join('') + '</tr>' +
+    (ns.length ? ns.map((n) => `<tr><td>${n}일</td>${Object.keys(CH).map((c) => `<td>${fmt(W[n][c] || 0)}</td>`).join('')}</tr>`).join('')
+      : '<tr><td colspan="5">아직 없어요</td></tr>');
+  $('t-nappush').innerHTML = '<tr><th>문구</th><th>보냄</th><th>열어 봄</th><th>그날 출석</th></tr>' +
+    ((z.push || []).length ? z.push.map((p) => `<tr><td>nap_${p.n}</td><td>${fmt(p.sent)}</td><td>${pct(p.opened, p.sent)}</td><td>${p.known ? pct(p.ran, p.known) : '–'}</td></tr>`).join('')
+      : '<tr><td colspan="4">아직 없어요</td></tr>');
+}
+
+async function start(key) {
+  try {
+    const d = await load(key);
+    localStorage.setItem(LS, key);
+    $('login').hidden = true; $('app').hidden = false;
+    render(d);
+    loadNaps(key).then(renderNaps).catch((e) => { $('t-nap').innerHTML = `<tr><td>${e.message}</td></tr>`; });
+  } catch (e) {
+    localStorage.removeItem(LS);
+    $('app').hidden = true; $('login').hidden = false;
+    $('err').textContent = e.message;
+  }
+}
+
+$('go').onclick = () => start($('key').value.trim());
+$('key').onkeydown = (e) => { if (e.key === 'Enter') $('go').click(); };
+$('reload').onclick = () => start(localStorage.getItem(LS));
+$('out').onclick = () => { localStorage.removeItem(LS); location.reload(); };
+const saved = localStorage.getItem(LS);
+if (saved) start(saved); else $('login').hidden = false;
+</script>
+</body>
+</html>
