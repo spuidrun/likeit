@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새해 초대장이 왔어요 — 스테피</title>
+<meta name="description" content="새해 복 많이 받아! 올해 러닝 메이트는 너야">
+<meta property="og:title" content="새해 초대장이 왔어요">
+<meta property="og:description" content="새해 복 많이 받아! 올해 러닝 메이트는 너야">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://likeitcreative.com/stepii/img/invite-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C8322E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+/* 2027 새해 초대장 (2026-12-24) — 봉투에서 꺼낸 카드 + 아래 뜯는 초대권 */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#C8322E;color:#3A2A22;font-family:Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;text-align:center;word-break:keep-all;letter-spacing:-.02em;min-height:100vh;
+ background-image:radial-gradient(#ffffff55 3px,transparent 4px),radial-gradient(#ffffff33 2px,transparent 3px);background-size:120px 140px,90px 100px;background-position:20px 30px,70px 80px}
+main{width:min(100% - 2rem,23rem);margin:0 auto;padding:3.1rem 0 2.5rem}
+.card{position:relative;background:#FFFAEF;border-radius:22px 22px 0 0;padding:3.1rem 1.4rem 1.5rem}
+.card::before{content:"";position:absolute;inset:10px 10px 0;border:2px solid #E2B75C;border-bottom:0;border-radius:14px 14px 0 0;pointer-events:none}
+.seal{position:absolute;left:50%;top:-37px;width:82px;height:82px;margin-left:-41px;border-radius:50%;background:#FFFAEF;border:2px solid #E2B75C;padding:9px 6px}
+.seal img{width:100%;display:block}
+.year{color:#C8322E;font-weight:800;font-size:.95rem;letter-spacing:.06em}
+h1{font-size:1.85rem;line-height:1.32;font-weight:900;margin:.45rem 0 .2rem;letter-spacing:-.05em}
+.st{width:158px;height:auto;margin:.7rem auto .5rem;display:block}
+p{color:#6E5B50;font-size:.98rem;line-height:1.65}
+p b{color:#C8322E}
+/* 뜯는 선 — 양옆 반달 구멍 */
+.ticket{position:relative;background:#FFF1D2;border-radius:0 0 22px 22px;border-top:3px dashed #D9B36A;padding:1.25rem 1.4rem 1.4rem}
+.ticket::before,.ticket::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#C8322E}
+.ticket::before{left:-12px}.ticket::after{right:-12px}
+.code{display:block;width:100%;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.code[hidden]{display:none}
+.code small{display:block;font-size:.88rem;font-weight:700;color:#8A6E45}
+.code b{display:block;font-size:2.3rem;font-weight:900;letter-spacing:.14em;line-height:1.35;padding-left:.14em}
+.code span{display:inline-block;color:#C8322E;font-weight:800;font-size:.85rem;margin-bottom:1rem}
+.btn{display:block;margin-top:.6rem;background:#C8322E;color:#fff;border-bottom:5px solid #9E211F;border-radius:18px;padding:.95rem;font-weight:800;font-size:1.1rem;text-decoration:none}
+.btn[hidden]{display:none}
+.end{color:#FFE3DD;font-size:.85rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="seal"><img src="img/invite-seal.svg" alt=""></div>
+    <div class="year">2027 새해 초대장</div>
+    <h1>새해 복 많이 받아!<br>올해 러닝 메이트는 너야</h1>
+    <img class="st" src="img/invite-stepii.svg" alt="붉은 양 비니를 쓰고 응원봉을 든 스테피">
+    <p>가입 후 아래 코드를 넣으면<br><b>붉은 양 응원봉</b>을 새해 선물로 드려요</p>
+  </section>
+  <section class="ticket">
+    <button class="code" id="code" type="button" hidden><small>초대 코드</small><b id="num"></b><span id="tip">눌러서 복사하기</span></button>
+    <a class="btn" id="ios" href="https://apps.apple.com/kr/app/id6822116001">초대받고 앱 받기 (App Store)</a>
+    <a class="btn" id="aos" href="https://play.google.com/store/apps/details?id=com.likeitcreative.stepii">초대받고 앱 받기 (Google Play)</a>
+  </section>
+  <p class="end">붉은 양 선물은 2027년 1월 31일까지 드려요</p>
+</main>
+<script>
+(function(){
+  var c=(new URLSearchParams(location.search).get('c')||'').replace(/\D/g,''),$=function(i){return document.getElementById(i)};
+  if(/^[1-9]\d{5}$/.test(c)){
+    $('num').textContent=c;$('code').hidden=false;
+    $('code').onclick=function(){
+      var no=function(){$('tip').textContent='코드를 기억해 주세요'};
+      if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){$('tip').textContent='복사했어요. 가입 후 붙여 넣어 주세요'},no);else no();
+    };
+  }
+  var u=navigator.userAgent,i=/iPhone|iPad|iPod/i.test(u),a=/Android/i.test(u);
+  if(a)$('ios').hidden=true;else if(i)$('aos').hidden=true;
+  if(a||i)$(a?'aos':'ios').textContent='초대받고 앱 받기';
+})();
+</script>
+</body>
+</html>
