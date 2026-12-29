@@ -124,6 +124,9 @@
       <div class="card"><div class="chart-title">기기</div><div id="b-plat"></div></div>
       <div class="card"><div class="chart-title">가입 방식</div><div id="b-prov"></div></div>
     </div>
+    <h2>앱 버전별 사용자</h2>
+    <p class="note">마지막으로 앱을 켰을 때 쓰던 버전 기준. 앱을 지웠는지는 알 수 없어서, 지금 쓰는 사람은 '최근 7일 접속'으로 보세요.</p>
+    <div class="card tbl"><table id="t-ver"></table></div>
   </section>
 
   <section data-tab="ret">
@@ -422,6 +425,8 @@ function render(d) {
     tile('러닝 알림', fmt(pu.sent_7d) + '개', `열어 본 비율 ${pct(pu.opened_7d, pu.sent_7d)}`);
 
   bars($('b-plat'), d.platform, { ios: 'iOS', android: '안드로이드', unknown: '모름' });
+  $('t-ver').innerHTML = '<tr><th>버전</th><th>전체</th><th>비율</th><th>안드로이드</th><th>아이폰</th><th>최근 7일 접속</th><th>오늘 접속</th></tr>' +
+    (d.versions || []).map((x) => `<tr><td>${x.v === 'unknown' ? '모름' : x.v}</td><td>${fmt(x.n)}명</td><td>${pct(x.n, s.people)}</td><td>${fmt(x.android)}</td><td>${fmt(x.ios)}</td><td>${fmt(x.d7)}명</td><td>${fmt(x.today)}명</td></tr>`).join('');
   bars($('b-prov'), d.provider, { kakao: '카카오', google: '구글', apple: '애플', email: '이메일', unknown: '모름' });
 
   $('t-screens').innerHTML = '<tr><th>화면</th><th>본 횟수</th><th>본 사람</th></tr>' +
